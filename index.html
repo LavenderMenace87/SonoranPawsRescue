@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sonoran Paws Rescue & Sanctuary — Development Proposal</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber: #BA7517;
+      --amber-light: #FAEEDA;
+      --amber-dark: #854F0B;
+      --red-light: #FCEBEB;
+      --red-mid: #A32D2D;
+      --green-light: #EAF3DE;
+      --green-mid: #3B6D11;
+      --text-primary: #1a1a18;
+      --text-secondary: #5f5e5a;
+      --text-tertiary: #888780;
+      --bg-primary: #ffffff;
+      --bg-secondary: #f5f4ef;
+      --border-light: rgba(0,0,0,0.1);
+      --border-mid: rgba(0,0,0,0.18);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--text-primary);
+      background: #efede6;
+      padding: 3rem 1.5rem;
+    }
+
+    .page {
+      max-width: 780px;
+      margin: 0 auto;
+      background: var(--bg-primary);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 2px 40px rgba(0,0,0,0.08);
+    }
+
+    .page-inner {
+      padding: 3rem 3.5rem;
+    }
+
+    /* Cover */
+    .cover {
+      background: var(--bg-secondary);
+      padding: 3rem 3.5rem 2.5rem;
+      border-bottom: 0.5px solid var(--border-light);
+      position: relative;
+    }
+
+    .cover::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 5px;
+      background: var(--amber);
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 1rem;
+    }
+
+    .prop-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 42px;
+      font-weight: 500;
+      line-height: 1.15;
+      color: var(--text-primary);
+      margin-bottom: 0.5rem;
+    }
+
+    .prop-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 400;
+      font-style: italic;
+      color: var(--text-secondary);
+      margin-bottom: 2.5rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      border-top: 0.5px solid var(--border-light);
+      padding-top: 1.5rem;
+    }
+
+    .meta-item label {
+      display: block;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-tertiary);
+      margin-bottom: 4px;
+    }
+
+    .meta-item span {
+      font-size: 13px;
+      font-weight: 400;
+      color: var(--text-primary);
+    }
+
+    /* Sections */
+    .section {
+      margin-bottom: 2.5rem;
+      padding-top: 2.5rem;
+      border-top: 0.5px solid var(--border-light);
+    }
+
+    .section:first-of-type { border-top: none; padding-top: 0; }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      margin-bottom: 1.25rem;
+    }
+
+    .section-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px;
+      color: var(--amber);
+      font-weight: 500;
+      min-width: 22px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    p { margin-bottom: 0.85rem; }
+    p:last-child { margin-bottom: 0; }
+
+    /* Callout */
+    .callout {
+      border-left: 3px solid var(--amber);
+      padding: 0.85rem 1.1rem;
+      background: var(--amber-light);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin: 1.25rem 0;
+      font-style: italic;
+      color: var(--text-primary);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    /* Compare grid */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin: 1.25rem 0;
+    }
+
+    .compare-card {
+      border: 0.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      background: var(--bg-primary);
+    }
+
+    .compare-card.featured {
+      border: 2px solid var(--amber);
+    }
+
+    .card-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      margin-bottom: 0.4rem;
+    }
+
+    .compare-card.featured .card-label {
+      color: var(--amber);
+    }
+
+    .compare-card h4 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 500;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    .compare-card ul {
+      list-style: none;
+    }
+
+    .compare-card ul li {
+      font-size: 13px;
+      padding: 6px 0;
+      border-bottom: 0.5px solid var(--border-light);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .compare-card ul li:last-child { border-bottom: none; }
+
+    .li-icon { flex-shrink: 0; margin-top: 1px; font-style: normal; }
+    .neg { color: var(--red-mid); }
+    .pos { color: var(--green-mid); }
+
+    /* Stats */
+    .stat-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 1.25rem 0;
+    }
+
+    .stat-box {
+      background: var(--bg-secondary);
+      border-radius: var(--radius-md);
+      padding: 1.1rem;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 500;
+      display: block;
+      color: var(--text-primary);
+      line-height: 1.2;
+      margin-bottom: 6px;
+    }
+
+    .stat-lbl {
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      display: block;
+      line-height: 1.4;
+    }
+
+    .stat-note {
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-top: 0.5rem;
+    }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 1.75rem;
+      margin-top: 0.5rem;
+    }
+
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 7px; top: 8px; bottom: 8px;
+      width: 1px;
+      background: var(--border-light);
+    }
+
+    .tl-item {
+      position: relative;
+      margin-bottom: 1.5rem;
+    }
+
+    .tl-item:last-child { margin-bottom: 0; }
+
+    .tl-dot {
+      position: absolute;
+      left: -1.5rem;
+      top: 5px;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--bg-primary);
+      border: 2px solid var(--amber);
+    }
+
+    .tl-phase {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--amber);
+      margin-bottom: 2px;
+    }
+
+    .tl-title {
+      font-weight: 500;
+      font-size: 15px;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .tl-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Risk table */
+    .risk-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      margin-top: 0.5rem;
+    }
+
+    .risk-table th {
+      text-align: left;
+      font-weight: 500;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--text-tertiary);
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border-mid);
+    }
+
+    .risk-table td {
+      padding: 10px 12px;
+      border-bottom: 0.5px solid var(--border-light);
+      vertical-align: top;
+      color: var(--text-primary);
+      line-height: 1.5;
+    }
+
+    .risk-table tr:last-child td { border-bottom: none; }
+
+    .badge {
+      display: inline-block;
+      font-size: 10px;
+      padding: 3px 9px;
+      border-radius: 99px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .badge-med { background: var(--amber-light); color: var(--amber-dark); }
+    .badge-low { background: var(--green-light); color: var(--green-mid); }
+
+    /* List */
+    .prop-list {
+      padding-left: 1.25rem;
+      margin: 0.75rem 0;
+    }
+
+    .prop-list li {
+      margin-bottom: 0.75rem;
+      line-height: 1.7;
+    }
+
+    .prop-list li:last-child { margin-bottom: 0; }
+
+    strong { font-weight: 500; }
+
+    /* Signature block */
+    .sign-block {
+      border: 0.5px solid var(--border-light);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem 2rem;
+      margin-top: 2.5rem;
+      background: var(--bg-secondary);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .sign-field label {
+      display: block;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-tertiary);
+      margin-bottom: 2.5rem;
+    }
+
+    .sign-line {
+      border-bottom: 0.5px solid var(--border-mid);
+      margin-bottom: 8px;
+    }
+
+    .sign-name {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 11px;
+      color: var(--text-tertiary);
+      letter-spacing: 0.05em;
+      border-top: 0.5px solid var(--border-light);
+      background: var(--bg-secondary);
+    }
+
+    /* Print */
+    @media print {
+      body { background: white; padding: 0; }
+      .page { box-shadow: none; border-radius: 0; }
+    }
+
+    /* Mobile */
+    @media (max-width: 600px) {
+      body { padding: 0; }
+      .page { border-radius: 0; }
+      .page-inner, .cover { padding: 2rem 1.5rem; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .stat-row { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: 1fr 1fr; }
+      .sign-block { grid-template-columns: 1fr; gap: 1.5rem; }
+      .prop-title { font-size: 32px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <div class="cover">
+      <p class="eyebrow">Formal Development Proposal &nbsp;·&nbsp; May 2025</p>
+      <h1 class="prop-title">Sonoran Paws Rescue<br>&amp; Sanctuary</h1>
+      <p class="prop-subtitle">A nonprofit development plan for the family property in Tucson, AZ</p>
+      <div class="meta-grid">
+        <div class="meta-item"><label>Prepared by</label><span>Sara [Last Name]</span></div>
+        <div class="meta-item"><label>Proposed entity</label><span>501(c)(3) Nonprofit</span></div>
+        <div class="meta-item"><label>Property address</label><span>Tucson, AZ &nbsp;·&nbsp; 1 Acre</span></div>
+      </div>
+    </div>
+
+    <div class="page-inner">
+
+      <div class="section" style="border-top: none; padding-top: 2.5rem;">
+        <div class="section-header">
+          <span class="section-num">01</span>
+          <h2 class="section-title">Executive summary</h2>
+        </div>
+        <p>This proposal outlines a viable, income-generating alternative to renting the family property. Rather than entering the Tucson rental market with a structure requiring meaningful rehabilitation — facing deferred maintenance costs, tenant liability, and unpredictable vacancy — this plan converts the property into the operational base of a licensed nonprofit animal rescue, generating documented financial returns, legal asset protection, and long-term property value improvement.</p>
+        <div class="callout">
+          The core argument is simple: a functioning nonprofit on this land is worth more — financially, legally, and practically — than a rental property in the desert that would require significant upfront investment to bring to market.
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">02</span>
+          <h2 class="section-title">The rental option: an honest assessment</h2>
+        </div>
+        <p>Before committing to any strategy, the family should honestly evaluate what rental income from this specific property would actually look like.</p>
+        <div class="compare-grid">
+          <div class="compare-card">
+            <p class="card-label">Renting the property</p>
+            <h4>The rental path</h4>
+            <ul>
+              <li><span class="li-icon neg">✕</span> Property requires $15,000–$40,000 in rehabilitation before it can be legally leased</li>
+              <li><span class="li-icon neg">✕</span> Desert location limits tenant pool and commands below-median rent</li>
+              <li><span class="li-icon neg">✕</span> Landlord liability: pest, HVAC, plumbing, habitability disputes</li>
+              <li><span class="li-icon neg">✕</span> Arizona landlord-tenant law requires habitable conditions (ARS §33-1324)</li>
+              <li><span class="li-icon neg">✕</span> Rental income taxed as ordinary income</li>
+              <li><span class="li-icon neg">✕</span> Vacancy periods generate $0 while costs continue</li>
+              <li><span class="li-icon neg">✕</span> Property management or Sara's unpaid labor required</li>
+            </ul>
+          </div>
+          <div class="compare-card featured">
+            <p class="card-label">Recommended path</p>
+            <h4>The nonprofit model</h4>
+            <ul>
+              <li><span class="li-icon pos">✓</span> Property improvements funded by grants and donations, not family capital</li>
+              <li><span class="li-icon pos">✓</span> Sara draws a documented salary as Executive Director</li>
+              <li><span class="li-icon pos">✓</span> Housing provided as legitimate staff compensation</li>
+              <li><span class="li-icon pos">✓</span> Property value increases through funded infrastructure</li>
+              <li><span class="li-icon pos">✓</span> Tax-exempt status eliminates most property tax burden</li>
+              <li><span class="li-icon pos">✓</span> Disrupting a charitable operation carries legal and reputational weight</li>
+              <li><span class="li-icon pos">✓</span> Community asset creates goodwill, press, and political protection</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">03</span>
+          <h2 class="section-title">Projected revenue: year one</h2>
+        </div>
+        <p>The following projections are conservative and based on comparable small desert rescue organizations in the Southwest. They do not include major grant awards, which are a realistic upside in year two.</p>
+        <div class="stat-row">
+          <div class="stat-box">
+            <span class="stat-val">$18–28k</span>
+            <span class="stat-lbl">Adoption fees<br>(est. 40–60 dogs/yr at $150–$350 ea.)</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">$8–15k</span>
+            <span class="stat-lbl">Individual donations<br>via PetFinder + social</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-val">$5–12k</span>
+            <span class="stat-lbl">Grants<br>(yr 1 small animal welfare)</span>
+          </div>
+        </div>
+        <p class="stat-note">Estimated gross revenue, year one: <strong>$31,000–$55,000</strong> &nbsp;·&nbsp; Sara's documented salary: <strong>$28,000–$35,000</strong> (comparable Executive Director compensation for an organization this size; justifiable to the IRS).</p>
+        <div class="callout">
+          Compare this to a desert rental realistically netting <strong>$600–$900/month</strong> after repairs, vacancy, and maintenance — roughly <strong>$7,200–$10,800/year before taxes and liability</strong>. The nonprofit model wins on paper by year two and continuously compounds in value from there.
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">04</span>
+          <h2 class="section-title">Property &amp; legal protections</h2>
+        </div>
+        <p>This is the section the family should read most carefully. The nonprofit structure is not just a financial strategy — it creates legal circumstances that meaningfully protect both the property and the family's interests.</p>
+        <ul class="prop-list">
+          <li><strong>Operational continuity argument.</strong> Once a 501(c)(3) is operational on this land, any attempt to displace it — including inheritance-driven conversion to rental — can be contested on grounds of disrupting a functioning charitable mission. Courts weigh this. It is not a guarantee, but it is leverage a rental arrangement does not provide.</li>
+          <li><strong>Property tax exemption.</strong> Arizona offers significant property tax relief for land used in qualifying charitable operations. This directly reduces the carrying cost of the property and benefits the estate.</li>
+          <li><strong>Path to purchase.</strong> The nonprofit can, over time, acquire the property from the estate at fair market value using grant funding or a Program-Related Investment (PRI). This cleanly resolves inheritance ambiguity and gives both siblings a clear outcome.</li>
+          <li><strong>Liability containment.</strong> The 501(c)(3) entity absorbs operational liability (animal care, visitor injuries, etc.), shielding both Sara and the family estate from personal exposure.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">05</span>
+          <h2 class="section-title">Implementation timeline</h2>
+        </div>
+        <div class="timeline">
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-phase">Month 1–2 &nbsp;·&nbsp; Legal foundation</p>
+            <p class="tl-title">Title review + entity formation</p>
+            <p class="tl-body">Retain a real estate attorney to review title and estate documents. File Articles of Incorporation with the Arizona Corporation Commission ($40). Obtain EIN from IRS (free, 5 minutes online).</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-phase">Month 2–3 &nbsp;·&nbsp; IRS filing</p>
+            <p class="tl-title">Form 1023-EZ + state registration</p>
+            <p class="tl-body">File for 501(c)(3) status via Form 1023-EZ (~$275 fee). Register with the Arizona AG's charitable organizations registry. Draft bylaws and conflict-of-interest policy.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-phase">Month 3–4 &nbsp;·&nbsp; Licensing</p>
+            <p class="tl-title">Kennel permit + Pima County zoning</p>
+            <p class="tl-body">Apply for commercial kennel license through Pima Animal Care Center. Verify parcel zoning; apply for Conditional Use Permit if required. Begin intake capacity: 8–12 dogs on-site.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-phase">Month 4–6 &nbsp;·&nbsp; Operations launch</p>
+            <p class="tl-title">Intake, partnerships, and first fundraise</p>
+            <p class="tl-body">List on PetFinder and Adopt-a-Pet. Partner with Pima Animal Care Center for overflow referrals. Launch first adoption event and donation campaign. Sara begins drawing documented salary.</p>
+          </div>
+          <div class="tl-item">
+            <div class="tl-dot"></div>
+            <p class="tl-phase">Year 2 &nbsp;·&nbsp; Growth</p>
+            <p class="tl-title">First grant applications + infrastructure improvements</p>
+            <p class="tl-body">Apply for ASPCA, Petco Foundation, and AZ Community Foundation grants. Use funding to improve infrastructure (shade, kennels, water systems). Begin property purchase conversation with estate.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">06</span>
+          <h2 class="section-title">Risk assessment</h2>
+        </div>
+        <table class="risk-table">
+          <thead>
+            <tr>
+              <th style="width: 38%">Risk</th>
+              <th style="width: 14%">Likelihood</th>
+              <th>Mitigation</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>IRS denies 501(c)(3) application</td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td>1023-EZ has high approval rate for qualifying rescue orgs; standard mission language reduces risk</td>
+            </tr>
+            <tr>
+              <td>Pima County zoning conflict</td>
+              <td><span class="badge badge-med">Medium</span></td>
+              <td>CUP process exists specifically for this use; PACC partnership strengthens application</td>
+            </tr>
+            <tr>
+              <td>Insufficient donor revenue in year one</td>
+              <td><span class="badge badge-med">Medium</span></td>
+              <td>Adoption fees provide baseline; salary adjusted to match actual receipts; Sara has supplemental personal income</td>
+            </tr>
+            <tr>
+              <td>Estate dispute blocks property use</td>
+              <td><span class="badge badge-med">Medium</span></td>
+              <td>Title review + early operation establishment + documented lease from estate to nonprofit is the primary hedge</td>
+            </tr>
+            <tr>
+              <td>Animal care costs exceed projections</td>
+              <td><span class="badge badge-low">Low</span></td>
+              <td>Foster-and-adopt model limits on-site animal count; vet partnership agreements reduce per-animal cost</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <span class="section-num">07</span>
+          <h2 class="section-title">What this asks of the family</h2>
+        </div>
+        <p>This plan does not require the family to contribute financially. It asks for:</p>
+        <ul class="prop-list">
+          <li><strong>Agreement to defer any disposition decision</strong> for 18–24 months to allow the nonprofit to establish operational status.</li>
+          <li><strong>Execution of a below-market lease</strong> between the estate and the nonprofit entity, formalized by a real estate attorney. This protects the family legally while giving the organization standing.</li>
+          <li><strong>Willingness to revisit property acquisition</strong> at fair market value once the nonprofit has established grant revenue — a clean exit for the estate that compensates all parties.</li>
+        </ul>
+        <div class="callout">
+          Sara is not asking for a gift. She is asking for time and a legal framework — both of which cost the family nothing and stand to return significantly more than a rental ever would.
+        </div>
+      </div>
+
+      <div class="sign-block">
+        <div class="sign-field">
+          <label>Prepared and proposed by</label>
+          <div class="sign-line"></div>
+          <p class="sign-name">Sara [Last Name] &nbsp;·&nbsp; Proposed Executive Director</p>
+        </div>
+        <div class="sign-field">
+          <label>Reviewed and agreed</label>
+          <div class="sign-line"></div>
+          <p class="sign-name">[Brother's name] &nbsp;·&nbsp; Date</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="page-footer">
+      Sonoran Paws Rescue &amp; Sanctuary &nbsp;·&nbsp; Tucson, AZ &nbsp;·&nbsp; Prepared May 2025
+    </div>
+
+  </div>
+</body>
+</html>
